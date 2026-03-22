@@ -3,145 +3,189 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Học Tin Học 11 - TuanAnh</title>
+    <title>Hệ Thống Học Tập Tin Học 11 - TuanAnh</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
-        * { transition: all 0.2s ease-in-out; }
-        .lesson-item.active { border-color: #4f46e5; background-color: #f5f3ff; ring: 2px; ring-color: #4f46e5; }
-        .lesson-item.completed .check-box { background-color: #22c55e; border-color: #22c55e; }
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .lesson-item.active { border-color: #4f46e5; background-color: #f5f3ff; }
+        .lesson-item.completed .check-box { background-color: #10b981; border-color: #10b981; }
         .lesson-item.completed .check-box svg { opacity: 1; transform: scale(1); }
         .custom-scrollbar::-webkit-scrollbar { width: 6px; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
-        code { background: #f1f5f9; padding: 2px 5px; border-radius: 4px; color: #e11d48; font-family: monospace; }
+        pre { background: #1e293b; color: #f8fafc; padding: 1.5rem; border-radius: 12px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.9rem; line-height: 1.6; }
+        .content-section h3 { color: #1e293b; font-weight: 800; font-size: 1.5rem; margin-top: 2rem; margin-bottom: 1rem; border-left: 4px solid #4f46e5; padding-left: 1rem; }
+        .content-section p { margin-bottom: 1.25rem; line-height: 1.8; color: #475569; }
+        .highlight-box { background: #f8fafc; border: 1px solid #e2e8f0; padding: 1.5rem; border-radius: 12px; margin: 1.5rem 0; }
     </style>
 </head>
 <body class="bg-slate-50 h-screen flex flex-col overflow-hidden text-slate-900">
 
     <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 shrink-0 z-50">
         <div class="flex items-center gap-3">
-            <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white font-black text-xl shadow-lg">11</div>
-            <h1 class="text-lg font-extrabold tracking-tighter uppercase">Tin học <span class="text-indigo-600">Online</span></h1>
+            <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white font-black text-xl">11</div>
+            <h1 class="text-lg font-extrabold tracking-tighter uppercase italic">TuanAnh <span class="text-indigo-600">Edu</span></h1>
         </div>
         <div class="flex items-center gap-4">
-            <div class="text-right hidden sm:block">
-                <p class="text-[10px] font-bold text-slate-400 uppercase">TuanAnh Progress</p>
-                <div class="w-32 bg-slate-100 h-2 rounded-full mt-1 overflow-hidden border border-slate-200">
-                    <div id="progress-bar" class="bg-indigo-500 h-full w-0 transition-all duration-1000"></div>
+            <div id="progress-container" class="hidden sm:block text-right">
+                <span class="text-[10px] font-bold text-slate-400 uppercase">Tiến độ khóa học</span>
+                <div class="w-40 bg-slate-100 h-2 rounded-full mt-1 overflow-hidden border border-slate-200">
+                    <div id="progress-bar" class="bg-indigo-600 h-full w-0 transition-all duration-1000"></div>
                 </div>
             </div>
-            <div class="w-9 h-9 rounded-full bg-indigo-600 flex items-center justify-center font-bold text-white shadow-md">TA</div>
+            <div class="w-10 h-10 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold">TA</div>
         </div>
     </header>
 
     <div class="flex flex-col lg:flex-row flex-1 overflow-hidden">
         
-        <main id="content-area" class="flex-1 overflow-y-auto custom-scrollbar bg-white">
-            <div class="max-w-3xl mx-auto p-6 md:p-12">
-                <div id="display-chapter" class="text-indigo-600 font-bold text-sm uppercase tracking-widest mb-2">Chương 3</div>
-                <h2 id="display-title" class="text-3xl md:text-5xl font-black text-slate-900 mb-8 leading-tight">Bài 10: Cấu trúc lặp For</h2>
+        <main id="main-scroll" class="flex-1 overflow-y-auto custom-scrollbar bg-white">
+            <div class="max-w-4xl mx-auto p-6 md:p-16">
+                <nav class="flex items-center gap-2 text-indigo-600 font-bold text-xs uppercase tracking-widest mb-4">
+                    <span id="display-chapter">CHƯƠNG 3</span>
+                    <span>/</span>
+                    <span class="text-slate-400" id="display-sub">LẬP TRÌNH PYTHON</span>
+                </nav>
                 
-                <div id="display-content" class="prose prose-slate max-w-none space-y-8 text-slate-700 text-lg">
+                <h2 id="display-title" class="text-4xl md:text-5xl font-black text-slate-900 mb-10 leading-tight">Bài học đang tải...</h2>
+                
+                <div id="display-content" class="content-section">
                     </div>
 
-                <div class="mt-16 pt-10 border-t border-slate-100 flex flex-col sm:flex-row gap-4 mb-20">
-                    <button onclick="markCurrentDone()" class="flex-1 py-4 bg-indigo-600 text-white rounded-2xl font-bold hover:bg-indigo-700 active:scale-95 shadow-lg shadow-indigo-100">Đã hiểu bài và hoàn thành</button>
-                    <button class="flex-1 py-4 border-2 border-slate-100 text-slate-400 rounded-2xl font-bold hover:bg-slate-50 cursor-not-allowed">Bài tiếp theo →</button>
+                <div class="mt-20 pt-10 border-t border-slate-100 flex flex-col sm:flex-row gap-4 mb-32">
+                    <button onclick="markDone()" class="flex-1 py-5 bg-indigo-600 text-white rounded-2xl font-bold hover:bg-indigo-700 active:scale-95 shadow-xl shadow-indigo-100">Xác nhận đã hoàn thành bài học</button>
+                    <button class="flex-1 py-5 border-2 border-slate-200 text-slate-400 rounded-2xl font-bold">Tải tài liệu chi tiết (PDF)</button>
                 </div>
             </div>
         </main>
 
-        <aside class="w-full lg:w-96 lg:border-l border-t lg:border-t-0 border-slate-200 bg-slate-50 flex flex-col shrink-0">
-            <div class="p-5 bg-white border-b border-slate-200 flex justify-between items-center">
-                <h3 class="font-extrabold text-slate-800 text-sm uppercase tracking-tight">Lộ trình học tập</h3>
-                <span id="stat-count" class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2 py-1 rounded">0 bài</span>
+        <aside class="w-full lg:w-[400px] lg:border-l border-t lg:border-t-0 border-slate-200 bg-slate-50 flex flex-col shrink-0">
+            <div class="p-6 bg-white border-b border-slate-200 flex justify-between items-end">
+                <div>
+                    <h3 class="font-black text-slate-800 text-lg uppercase tracking-tight">Lộ trình 11</h3>
+                    <p class="text-xs text-slate-500 font-medium">Học tập cùng TuanAnh</p>
+                </div>
+                <span id="stat" class="text-xs font-bold text-white bg-emerald-500 px-3 py-1 rounded-full">0/4 Bài</span>
             </div>
             
-            <div id="lesson-list" class="flex-1 overflow-y-auto p-4 space-y-3 custom-scrollbar">
+            <div id="list-container" class="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar">
                 </div>
 
-            <div class="p-4 bg-white border-t border-slate-100 text-center">
-                <p class="text-[10px] font-bold text-slate-300 uppercase tracking-widest italic">Designed by TuanAnh</p>
+            <div class="p-4 bg-slate-900 text-center">
+                <p class="text-[10px] font-bold text-slate-500 uppercase tracking-[0.3em]">Copyright © 2024 TuanAnh</p>
             </div>
         </aside>
     </div>
 
     <script>
-        const lessonData = [
+        const lessons = [
             {
-                id: 1, chapter: "Chương 1", title: "Bài 1: Hệ điều hành",
-                body: `<h3>1. Khái niệm</h3><p>Hệ điều hành (OS) là phần mềm quan trọng nhất chạy trên máy tính. nó quản lý bộ nhớ, các tiến trình, phần cứng và phần mềm.</p>
-                       <div class="bg-blue-50 p-4 rounded-xl border-l-4 border-blue-500"><strong>Hướng dẫn:</strong> Hãy mở Task Manager (Ctrl+Shift+Esc) để xem hệ điều hành đang quản lý các ứng dụng của bạn như thế nào.</div>`
+                id: 1, chapter: "Chương 1", sub: "Hệ điều hành", title: "Bài 1: Khám phá Hệ điều hành",
+                body: `
+                    <h3>1. Hệ điều hành là gì?</h3>
+                    <p>Hệ điều hành (Operating System - OS) là một tập hợp các chương trình điều khiển toàn bộ hoạt động của máy tính. Nếu không có hệ điều hành, máy tính chỉ là một khối phần cứng vô dụng.</p>
+                    <div class="highlight-box border-l-4 border-indigo-500">
+                        <strong>Chức năng chính:</strong>
+                        <ul class="list-disc ml-5 mt-2 space-y-1">
+                            <li>Quản lý thiết bị: Chuột, bàn phím, màn hình, ổ cứng...</li>
+                            <li>Quản lý phần mềm: Chạy các ứng dụng như Word, Chrome, Game...</li>
+                            <li>Giao diện người dùng: Giúp chúng ta tương tác dễ dàng qua cửa sổ, icon.</li>
+                        </ul>
+                    </div>
+                    <h3>2. Các hệ điều hành phổ biến</h3>
+                    <p>Hiện nay có 3 hệ điều hành thống trị thế giới máy tính cá nhân:</p>
+                    <ul class="space-y-4">
+                        <li><strong>Windows:</strong> Phổ biến nhất, dễ dùng, hỗ trợ nhiều game.</li>
+                        <li><strong>macOS:</strong> Độc quyền của Apple, thiết kế đẹp, độ ổn định cao.</li>
+                        <li><strong>Linux:</strong> Mã nguồn mở, miễn phí, thường dùng cho lập trình viên.</li>
+                    </ul>
+                    <h3>3. Hướng dẫn kiểm tra OS trên máy bạn</h3>
+                    <p>Hãy nhấn tổ hợp phím <code>Windows + Pause/Break</code> (trên Windows) hoặc vào <code>About this Mac</code> (trên Mac) để xem phiên bản hệ điều hành bạn đang dùng là gì nhé!</p>
+                `
             },
             {
-                id: 2, chapter: "Chương 2", title: "Bài 3: Lưu trữ trực tuyến",
-                body: `<h3>1. Cloud Storage là gì?</h3><p>Là dịch vụ cho phép bạn lưu dữ liệu trên internet thay vì ổ cứng cục bộ.</p>
-                       <ul><li>Lợi ích: Truy cập mọi nơi, chia sẻ dễ dàng.</li><li>Ví dụ: Google Drive, Dropbox.</li></ul>`
+                id: 2, chapter: "Chương 3", sub: "Lập trình Python", title: "Bài 10: Vòng lặp For chi tiết",
+                body: `
+                    <h3>1. Tại sao cần vòng lặp For?</h3>
+                    <p>Hãy tưởng tượng bạn cần in ra dòng chữ "Chào TuanAnh" 100 lần. Bạn sẽ gõ 100 dòng code? Chắc chắn là không! Vòng lặp <code>for</code> sinh ra để giải quyết vấn đề lặp lại một hành động nhiều lần một cách tự động.</p>
+                    
+                    <h3>2. Cú pháp và Hàm range()</h3>
+                    <p>Cú pháp cơ bản của vòng lặp For trong Python cực kỳ đơn giản:</p>
+                    <pre>for i in range(5):
+    print("Lần lặp thứ", i)</pre>
+                    <p>Trong đó, hàm <code>range(5)</code> sẽ tạo ra một dãy số từ 0 đến 4 (tổng cộng 5 số). Biến <code>i</code> sẽ lần lượt nhận các giá trị này.</p>
+
+                    <div class="highlight-box bg-amber-50 border-amber-200">
+                        <strong class="text-amber-800">⚠️ Lưu ý quan trọng:</strong>
+                        <p class="mb-0 mt-2">Hàm <code>range(start, stop)</code> sẽ kết thúc tại <strong>stop - 1</strong>. Ví dụ <code>range(1, 10)</code> sẽ chỉ chạy từ 1 đến 9.</p>
+                    </div>
+
+                    <h3>3. Ví dụ ứng dụng thực tế</h3>
+                    <p>Tính tổng các số từ 1 đến 10:</p>
+                    <pre>tong = 0
+for i in range(1, 11):
+    tong = tong + i
+print("Tổng là:", tong)</pre>
+
+                    <h3>4. Hướng dẫn thực hành cho bạn</h3>
+                    <p><strong>Thử thách:</strong> Viết chương trình in ra các số chẵn trong đoạn từ 1 đến 20. <br><em>Gợi ý:</em> Sử dụng <code>range(2, 21, 2)</code>.</p>
+                `
             },
             {
-                id: 3, chapter: "Chương 3", title: "Bài 10: Vòng lặp For",
-                body: `<h3>1. Cấu trúc</h3><p>Vòng lặp <code>for</code> dùng để lặp lại một khối lệnh với số lần biết trước.</p>
-                       <div class="bg-slate-900 text-indigo-300 p-6 rounded-2xl font-mono text-sm">for i in range(5):<br>&nbsp;&nbsp;&nbsp;&nbsp;print("Học cùng mình!")</div>
-                       <h3>2. Hướng dẫn thực hành</h3><p>Hãy thử viết chương trình in ra bảng cửu chương 2 bằng vòng lặp For.</p>`
+                id: 3, chapter: "Chương 3", sub: "Lập trình Python", title: "Bài 11: Vòng lặp While",
+                body: `<h3>1. Khái niệm While</h3><p>Khác với For, vòng lặp <code>while</code> sẽ chạy liên tục khi mà điều kiện bạn đặt ra vẫn còn đúng.</p><pre>while dieu_kien:<br>    # thực hiện lệnh</pre><h3>2. Hướng dẫn</h3><p>Dùng While khi bạn không biết trước mình cần lặp lại bao nhiêu lần (ví dụ: yêu cầu người dùng nhập mật khẩu cho đến khi đúng).</p>`
             },
             {
-                id: 4, chapter: "Chương 4", title: "Bài 16: Khái niệm CSDL",
-                body: `<h3>1. Cơ sở dữ liệu (CSDL)</h3><p>Là tập hợp các dữ liệu có liên quan đến nhau, được lưu trữ một cách có tổ chức trên thiết bị lưu trữ.</p>
-                       <div class="bg-amber-50 p-4 rounded-xl border-l-4 border-amber-500 font-medium">Lưu ý: SQL là ngôn ngữ dùng để truy vấn dữ liệu này.</div>`
+                id: 4, chapter: "Chương 4", sub: "Cơ sở dữ liệu", title: "Bài 16: Làm quen với SQL",
+                body: `<h3>1. SQL là gì?</h3><p>SQL (Structured Query Language) là ngôn ngữ tiêu chuẩn để làm việc với Cơ sở dữ liệu. Nó giống như một "thông dịch viên" giúp bạn nói chuyện với máy chủ để lấy dữ liệu ra.</p><h3>2. Câu lệnh cơ bản</h3><pre>SELECT * FROM HocSinh WHERE Lop = '11A1';</pre>`
             }
         ];
 
-        let currentActive = 3; // Bài mặc định là Bài 10
+        let activeId = 2; // Mặc định mở bài For
 
-        function renderList() {
-            const list = document.getElementById('lesson-list');
-            list.innerHTML = lessonData.map(l => `
-                <div onclick="changeLesson(${l.id})" id="item-${l.id}" class="lesson-item p-4 bg-white border border-slate-200 rounded-2xl cursor-pointer flex items-center gap-4 hover:shadow-md ${l.id === currentActive ? 'active' : ''}">
+        function init() {
+            const container = document.getElementById('list-container');
+            container.innerHTML = lessons.map(l => `
+                <div onclick="loadLesson(${l.id})" id="item-${l.id}" class="lesson-item p-5 bg-white border border-slate-200 rounded-2xl cursor-pointer flex items-center gap-4 hover:shadow-lg transition-all ${l.id === activeId ? 'active shadow-md' : ''}">
                     <div class="check-box w-6 h-6 border-2 border-slate-200 rounded-full flex items-center justify-center shrink-0">
-                        <svg class="w-3 h-3 text-white opacity-0 transition-all scale-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <svg class="w-4 h-4 text-white opacity-0 transition-all scale-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     </div>
-                    <div>
-                        <p class="text-[10px] font-bold text-slate-400 uppercase">${l.chapter}</p>
-                        <p class="text-sm font-bold text-slate-700">${l.title}</p>
+                    <div class="min-w-0">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">${l.chapter}</p>
+                        <h4 class="text-sm font-bold text-slate-700 truncate">${l.title}</h4>
                     </div>
                 </div>
             `).join('');
-            updateStats();
+            loadLesson(activeId);
         }
 
-        function changeLesson(id) {
-            const lesson = lessonData.find(l => l.id === id);
-            currentActive = id;
-            
-            // Cập nhật text
+        function loadLesson(id) {
+            const lesson = lessons.find(l => l.id === id);
+            activeId = id;
+
+            // Cập nhật nội dung
             document.getElementById('display-chapter').innerText = lesson.chapter;
+            document.getElementById('display-sub').innerText = lesson.sub;
             document.getElementById('display-title').innerText = lesson.title;
             document.getElementById('display-content').innerHTML = lesson.body;
 
-            // Đổi màu bài đang chọn
-            document.querySelectorAll('.lesson-item').forEach(el => el.classList.remove('active'));
-            document.getElementById(`item-${id}`).classList.add('active');
+            // Update Sidebar UI
+            document.querySelectorAll('.lesson-item').forEach(el => el.classList.remove('active', 'shadow-md'));
+            document.getElementById(`item-${id}`).classList.add('active', 'shadow-md');
 
-            // Cuộn lên đầu nội dung
-            document.getElementById('content-area').scrollTo(0, 0);
+            // Scroll to top
+            document.getElementById('main-scroll').scrollTo(0, 0);
         }
 
-        function markCurrentDone() {
-            document.getElementById(`item-${currentActive}`).classList.add('completed');
-            updateStats();
-        }
-
-        function updateStats() {
-            const total = lessonData.length;
+        function markDone() {
+            document.getElementById(`item-${activeId}`).classList.add('completed');
+            const total = lessons.length;
             const done = document.querySelectorAll('.lesson-item.completed').length;
-            document.getElementById('stat-count').innerText = `${done}/${total} bài xong`;
+            document.getElementById('stat').innerText = `${done}/${total} Bài`;
             document.getElementById('progress-bar').style.width = (done/total)*100 + '%';
         }
 
-        // Chạy lần đầu bài 10
-        renderList();
-        changeLesson(3);
+        init();
     </script>
 </body>
 </html>
