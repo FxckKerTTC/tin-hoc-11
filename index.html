@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tin Học 11 Online - TuanAnh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+        * { transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+        .lesson-item.active { border-color: #4f46e5; background-color: #f5f3ff; }
+        .lesson-item.completed .check-box { background-color: #22c55e; border-color: #22c55e; }
+        .lesson-item.completed .check-box svg { opacity: 1; scale: 1; }
+        .custom-scrollbar::-webkit-scrollbar { width: 5px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        @keyframes confetti { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(50px); opacity: 0; } }
+        .confetti { position: absolute; width: 6px; height: 6px; animation: confetti 0.6s ease-out forwards; }
+    </style>
+</head>
+<body class="bg-slate-50 h-screen flex flex-col overflow-hidden text-slate-900">
+
+    <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-4 md:px-8 shrink-0 z-50 shadow-sm">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white font-black text-xl shadow-lg">11</div>
+            <h1 class="text-lg md:text-xl font-extrabold tracking-tighter uppercase">Tin học <span class="text-indigo-600">Online</span></h1>
+        </div>
+        <div class="flex items-center gap-4">
+            <div class="hidden md:block text-right">
+                <span class="text-[10px] font-bold text-slate-400 uppercase">Học viên: TuanAnh</span>
+                <div class="w-32 bg-slate-100 h-1.5 rounded-full mt-1 overflow-hidden"><div id="progress-bar" class="bg-indigo-500 h-full w-0 transition-all duration-700"></div></div>
+            </div>
+            <div class="w-9 h-9 rounded-full bg-indigo-600 flex items-center justify-center font-bold text-white">TA</div>
+        </div>
+    </header>
+
+    <div class="flex flex-col lg:flex-row flex-1 overflow-hidden">
+        
+        <main id="main-content" class="flex-1 overflow-y-auto custom-scrollbar bg-white order-1 lg:order-2">
+            <div class="w-full bg-black aspect-video relative shadow-inner">
+                <iframe id="video-player" class="w-full h-full" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allowfullscreen></iframe>
+            </div>
+
+            <div class="p-6 md:p-12 max-w-4xl mx-auto">
+                <div id="lesson-header" class="mb-6">
+                    <span id="chapter-label" class="bg-indigo-100 text-indigo-700 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Chương 3</span>
+                    <h2 id="lesson-title" class="text-3xl md:text-4xl font-black text-slate-900 mt-4 leading-tight">Bài 10: Cấu trúc lặp For</h2>
+                </div>
+                
+                <div id="lesson-body" class="space-y-6 text-slate-600 text-lg leading-relaxed">
+                    <p>Chào mừng bạn đã chọn bài học này! Hãy <strong>cùng mình khám phá</strong> kiến thức mới nhé.</p>
+                </div>
+
+                <div class="mt-12 flex flex-col sm:flex-row gap-4 mb-20">
+                    <button onclick="markCurrentDone()" class="flex-1 py-4 bg-indigo-600 text-white rounded-2xl font-bold hover:bg-indigo-700 active:scale-95 shadow-lg">Hoàn thành bài này</button>
+                </div>
+
+                <div class="mt-20 py-8 border-t border-slate-100 text-center">
+                    <p class="text-slate-400 text-sm font-medium italic">© 2024 Bản quyền thuộc về <span class="text-indigo-600 font-bold not-italic">TuanAnh</span></p>
+                </div>
+            </div>
+        </main>
+
+        <aside class="w-full lg:w-96 lg:border-r border-t lg:border-t-0 border-slate-200 bg-slate-50 flex flex-col shrink-0 order-2 lg:order-1">
+            <div class="p-5 bg-white border-b border-slate-200 flex justify-between items-center">
+                <h3 class="font-extrabold text-slate-800 text-sm uppercase">Nội dung học tập</h3>
+                <span id="stat-text" class="text-[10px] bg-slate-100 px-2 py-1 rounded font-bold">0/6 bài</span>
+            </div>
+            
+            <div id="lesson-list" class="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar">
+                </div>
+
+            <div class="p-4 bg-white border-t border-slate-100 text-center">
+                <p class="text-[10px] font-bold text-slate-300 uppercase tracking-widest italic">Designed by TuanAnh</p>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        // DỮ LIỆU BÀI HỌC
+        const lessons = [
+            { id: 1, chapter: "Chương 1", title: "Bài 1: Hệ điều hành", video: "XgvR3y5u-zM", content: "Hệ điều hành là phần mềm nền tảng của máy tính..." },
+            { id: 2, chapter: "Chương 1", title: "Bài 2: Phần mềm ứng dụng", video: "uO594697X1A", content: "Phần mềm ứng dụng giúp người dùng thực hiện các công việc cụ thể..." },
+            { id: 3, chapter: "Chương 2", title: "Bài 3: Lưu trữ trực tuyến", video: "9f06Q5l_wEE", content: "Khám phá cách lưu trữ dữ liệu trên mây như Google Drive, OneDrive..." },
+            { id: 4, chapter: "Chương 3", title: "Bài 10: Cấu trúc lặp For", video: "dQw4w9WgXcQ", content: "Vòng lặp For giúp duyệt qua một dãy số hoặc danh sách trong Python..." },
+            { id: 5, chapter: "Chương 3", title: "Bài 11: Vòng lặp While", video: "J862X_fnd0M", content: "Vòng lặp While thực hiện lệnh khi điều kiện còn đúng..." },
+            { id: 6, chapter: "Chương 4", title: "Bài 16: Khái niệm CSDL", video: "n_ZpB-4pDLI", content: "Tìm hiểu về Cơ sở dữ liệu và cách quản lý thông tin hiệu quả..." }
+        ];
+
+        let currentId = 4; // Bài mặc định khi mở trang
+
+        // RENDER DANH SÁCH BÀI HỌC
+        function renderLessons() {
+            const list = document.getElementById('lesson-list');
+            list.innerHTML = lessons.map(lesson => `
+                <div onclick="selectLesson(${lesson.id})" id="item-${lesson.id}" class="lesson-item p-4 bg-white border border-slate-200 rounded-2xl cursor-pointer flex items-center gap-3 hover:border-indigo-400 ${lesson.id === currentId ? 'active' : ''}">
+                    <div class="check-box w-5 h-5 border-2 border-slate-200 rounded-full flex items-center justify-center shrink-0">
+                        <svg class="w-3 h-3 text-white opacity-0 transition-all scale-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">${lesson.chapter}</p>
+                        <p class="text-sm font-bold text-slate-700 truncate">${lesson.title}</p>
+                    </div>
+                </div>
+            `).join('');
+            updateProgress();
+        }
+
+        // CHỌN BÀI HỌC
+        function selectLesson(id) {
+            const lesson = lessons.find(l => l.id === id);
+            if (!lesson) return;
+
+            // Cập nhật giao diện bên trái
+            document.getElementById('video-player').src = `https://www.youtube.com/embed/${lesson.video}`;
+            document.getElementById('lesson-title').innerText = lesson.title;
+            document.getElementById('chapter-label').innerText = lesson.chapter;
+            document.getElementById('lesson-body').innerHTML = `<p>${lesson.content}</p><p>Hãy <strong>cùng mình khám phá</strong> sâu hơn trong video nhé!</p>`;
+
+            // Highlight item trong danh sách
+            document.querySelectorAll('.lesson-item').forEach(el => el.classList.remove('active'));
+            document.getElementById(`item-${id}`).classList.add('active');
+
+            currentId = id;
+
+            // Tự động cuộn lên đầu (cho Mobile)
+            if (window.innerWidth < 1024) {
+                document.getElementById('main-content').scrollTo(0, 0);
+            }
+        }
+
+        // HOÀN THÀNH BÀI
+        function markCurrentDone() {
+            const item = document.getElementById(`item-${currentId}`);
+            if (!item.classList.contains('completed')) {
+                item.classList.add('completed');
+                updateProgress();
+            }
+        }
+
+        function updateProgress() {
+            const total = lessons.length;
+            const done = document.querySelectorAll('.lesson-item.completed').length;
+            const percent = (done / total) * 100;
+            document.getElementById('progress-bar').style.width = percent + '%';
+            document.getElementById('stat-text').innerText = `${done}/${total} bài xong`;
+        }
+
+        // Chạy lần đầu
+        renderLessons();
+    </script>
+</body>
+</html>
